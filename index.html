@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RBX Barbearia — Desde 2013</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Dancing+Script:wght@700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:     #0d1b2e;
+      --navy-mid: #152440;
+      --navy-soft:#1e3358;
+      --yellow:   #F5C518;
+      --yellow-d: #d4a90e;
+      --blue-acc: #3a5fa0;
+      --white:    #ffffff;
+      --off:      #f0f4f8;
+      --text-dim: rgba(255,255,255,0.6);
+      --border:   rgba(245,197,24,0.2);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Barlow',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;}
+
+    /* ─── TEXTURE ─── */
+    body::before{
+      content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+      background-image:
+        radial-gradient(ellipse 800px 600px at 80% 20%, rgba(58,95,160,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 600px 400px at 10% 80%, rgba(245,197,24,0.04) 0%, transparent 60%);
+    }
+
+    /* ─── NAV ─── */
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:300;
+      display:flex;justify-content:space-between;align-items:center;
+      padding:16px 64px;
+      background:rgba(13,27,46,0.97);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-logo img{height:52px;filter:drop-shadow(0 0 8px rgba(245,197,24,0.3));}
+    .nav-links{display:flex;gap:32px;list-style:none;}
+    .nav-links a{
+      color:rgba(255,255,255,0.7);text-decoration:none;
+      font-size:0.68rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+      transition:color .25s;position:relative;
+    }
+    .nav-links a::after{
+      content:'';position:absolute;bottom:-4px;left:0;
+      width:0;height:2px;background:var(--yellow);transition:width .3s;
+    }
+    .nav-links a:hover{color:var(--yellow);}
+    .nav-links a:hover::after{width:100%;}
+    .nav-cta{
+      background:var(--yellow);color:var(--navy);
+      padding:10px 24px;font-size:0.68rem;font-weight:700;
+      letter-spacing:2px;text-transform:uppercase;text-decoration:none;
+      transition:background .25s;
+    }
+    .nav-cta:hover{background:var(--yellow-d);}
+
+    /* ─── HERO ─── */
+    .hero{
+      min-height:100vh;display:flex;align-items:center;justify-content:center;
+      padding-top:88px;
+      background:
+        radial-gradient(ellipse 1000px 700px at 50% 50%, rgba(21,36,64,0.8) 0%, var(--navy) 70%);
+      position:relative;overflow:hidden;text-align:center;
+    }
+    .hero-bg-lines{
+      position:absolute;inset:0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(245,197,24,0.03) 80px),
+        repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(245,197,24,0.03) 80px);
+    }
+    .hero-content{position:relative;z-index:2;max-width:820px;padding:0 24px;}
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:10px;
+      border:1px solid var(--border);
+      padding:8px 20px;margin-bottom:32px;
+      font-size:0.6rem;letter-spacing:4px;text-transform:uppercase;
+      color:var(--yellow);font-weight:600;
+    }
+    .hero-badge svg{color:var(--yellow);}
+    .hero-title{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:clamp(4rem,10vw,9rem);
+      line-height:.95;letter-spacing:4px;
+      color:var(--white);margin-bottom:8px;
+    }
+    .hero-title span{color:var(--yellow);}
+    .hero-sub{
+      font-family:'Dancing Script',cursive;
+      font-size:clamp(2rem,4vw,3.5rem);
+      color:var(--yellow);margin-bottom:32px;
+      text-shadow:0 0 40px rgba(245,197,24,0.3);
+    }
+    .hero-desc{
+      font-size:1rem;color:var(--text-dim);
+      line-height:1.8;max-width:520px;margin:0 auto 48px;font-weight:300;
+    }
+    .hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+    .btn-primary{
+      background:var(--yellow);color:var(--navy);
+      padding:16px 40px;font-size:0.72rem;font-weight:700;
+      letter-spacing:3px;text-transform:uppercase;text-decoration:none;
+      transition:all .3s;position:relative;overflow:hidden;
+    }
+    .btn-primary::before{
+      content:'';position:absolute;inset:0;
+      background:var(--white);transform:translateX(-100%);transition:transform .4s;
+    }
+    .btn-primary:hover::before{transform:translateX(0);}
+    .btn-primary span{position:relative;z-index:1;}
+    .btn-secondary{
+      border:1px solid rgba(245,197,24,0.4);color:var(--yellow);
+      padding:16px 40px;font-size:0.72rem;font-weight:600;
+      letter-spacing:3px;text-transform:uppercase;text-decoration:none;
+      transition:all .3s;
+    }
+    .btn-secondary:hover{background:rgba(245,197,24,0.08);border-color:var(--yellow);}
+
+    .hero-logo{
+      margin:48px auto 0;
+      width:180px;height:180px;
+      filter:drop-shadow(0 0 40px rgba(245,197,24,0.25));
+      animation:float 4s ease-in-out infinite;
+    }
+    @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+    /* ─── STATS ─── */
+    .stats{
+      display:grid;grid-template-columns:repeat(3,1fr);
+      border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+      background:var(--navy-mid);position:relative;z-index:1;
+    }
+    .stat{
+      padding:40px 24px;text-align:center;
+      border-right:1px solid var(--border);
+    }
+    .stat:last-child{border-right:none;}
+    .stat-num{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:3.5rem;color:var(--yellow);line-height:1;margin-bottom:8px;
+    }
+    .stat-label{font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--text-dim);}
+
+    /* ─── SECTION BASE ─── */
+    section{position:relative;z-index:1;}
+    .section-header{text-align:center;margin-bottom:64px;}
+    .sec-eyebrow{
+      font-size:0.62rem;letter-spacing:5px;text-transform:uppercase;
+      color:var(--yellow);font-weight:600;margin-bottom:12px;
+      display:flex;align-items:center;justify-content:center;gap:14px;
+    }
+    .sec-eyebrow::before,.sec-eyebrow::after{content:'';height:1px;width:40px;background:var(--yellow);}
+    .sec-title{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:clamp(2.5rem,5vw,4rem);letter-spacing:3px;color:var(--white);
+    }
+    .sec-title span{color:var(--yellow);}
+    .sec-line{width:60px;height:3px;background:var(--yellow);margin:20px auto 0;}
+
+    /* ─── SERVIÇOS ─── */
+    #servicos{padding:120px 64px;background:var(--navy);}
+    .servicos-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+      max-width:1100px;margin:0 auto;
+    }
+    .servico-card{
+      background:var(--navy-mid);padding:48px 36px;
+      border:1px solid rgba(245,197,24,0.06);
+      transition:all .35s;position:relative;overflow:hidden;cursor:pointer;
+    }
+    .servico-card::before{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(135deg,rgba(245,197,24,0.06),transparent);
+      opacity:0;transition:opacity .35s;
+    }
+    .servico-card:hover{transform:translateY(-4px);border-color:var(--border);}
+    .servico-card:hover::before{opacity:1;}
+    .servico-icon{
+      width:52px;height:52px;margin-bottom:28px;
+      color:var(--yellow);
+    }
+    .servico-icon svg{width:100%;height:100%;}
+    .servico-name{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:1.6rem;letter-spacing:2px;margin-bottom:10px;
+    }
+    .servico-desc{font-size:0.85rem;color:var(--text-dim);line-height:1.7;font-weight:300;}
+    .servico-price{
+      margin-top:24px;font-size:0.65rem;letter-spacing:3px;
+      text-transform:uppercase;color:var(--yellow);font-weight:600;
+    }
+
+    /* ─── CORTES ─── */
+    #cortes{padding:120px 64px;background:var(--navy-mid);}
+    .cortes-grid{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:3px;
+      max-width:1200px;margin:0 auto;
+    }
+    .corte-card{
+      aspect-ratio:3/4;
+      background:linear-gradient(135deg,var(--navy-soft),var(--navy-mid));
+      position:relative;overflow:hidden;cursor:pointer;
+    }
+    .corte-card img{
+      width:100%;height:100%;object-fit:cover;
+      transition:transform .5s;
+    }
+    .corte-card:hover img{transform:scale(1.08);}
+    .corte-placeholder{
+      width:100%;height:100%;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+      color:rgba(245,197,24,0.25);
+    }
+    .corte-placeholder svg{width:36px;height:36px;}
+    .corte-placeholder span{font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;}
+    .corte-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to top, rgba(13,27,46,0.85) 0%, transparent 50%);
+      opacity:0;transition:opacity .35s;
+      display:flex;align-items:flex-end;padding:20px;
+    }
+    .corte-card:hover .corte-overlay{opacity:1;}
+    .corte-overlay span{
+      font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;
+      color:var(--yellow);font-weight:600;
+    }
+    .cortes-large{
+      grid-column:span 2;aspect-ratio:unset;aspect-ratio:2/1.4;
+    }
+
+    /* ─── PROFISSIONAIS ─── */
+    #profissionais{padding:120px 64px;background:var(--navy);}
+    .prof-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
+      max-width:1000px;margin:0 auto;
+    }
+    .prof-card{
+      border:1px solid var(--border);
+      background:var(--navy-mid);
+      text-align:center;
+      transition:all .35s;overflow:hidden;
+    }
+    .prof-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(245,197,24,0.1);}
+    .prof-photo{
+      width:100%;aspect-ratio:1;
+      background:linear-gradient(135deg,var(--navy-soft),var(--navy-mid));
+      display:flex;align-items:center;justify-content:center;
+      color:rgba(245,197,24,0.2);font-size:3rem;font-family:'Bebas Neue',sans-serif;
+      letter-spacing:3px;position:relative;overflow:hidden;
+    }
+    .prof-photo img{width:100%;height:100%;object-fit:cover;}
+    .prof-photo-placeholder{
+      display:flex;flex-direction:column;align-items:center;gap:8px;
+      color:rgba(245,197,24,0.2);
+    }
+    .prof-photo-placeholder svg{width:40px;height:40px;}
+    .prof-photo-placeholder span{font-size:0.55rem;letter-spacing:3px;text-transform:uppercase;}
+    .prof-top{height:3px;background:linear-gradient(90deg,transparent,var(--yellow),transparent);}
+    .prof-info{padding:28px 24px 32px;}
+    .prof-name{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:1.5rem;letter-spacing:2px;margin-bottom:4px;
+    }
+    .prof-role{
+      font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;
+      color:var(--yellow);font-weight:600;margin-bottom:16px;
+    }
+    .prof-specialty{
+      font-size:0.82rem;color:var(--text-dim);
+      line-height:1.6;font-weight:300;
+    }
+
+    /* ─── HORÁRIOS ─── */
+    #horarios{
+      padding:120px 64px;
+      background:var(--navy-mid);
+      display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+    }
+    .horarios-left{}
+    .horario-list{margin-top:40px;}
+    .horario-row{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:16px 0;border-bottom:1px solid rgba(245,197,24,0.08);
+    }
+    .horario-row:last-child{border-bottom:none;}
+    .horario-dia{font-size:0.8rem;color:rgba(255,255,255,0.65);font-weight:400;}
+    .horario-hora{
+      font-size:0.78rem;color:var(--yellow);font-weight:600;letter-spacing:1.5px;
+    }
+    .horario-fechado{color:rgba(255,255,255,0.2);font-style:italic;font-weight:300;}
+
+    .horarios-right{
+      border:1px solid var(--border);
+      background:rgba(245,197,24,0.03);
+      padding:56px 48px;
+    }
+    .addr-label{
+      font-size:0.62rem;letter-spacing:4px;text-transform:uppercase;
+      color:var(--yellow);font-weight:600;margin-bottom:20px;
+    }
+    .addr-text{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:2rem;letter-spacing:2px;line-height:1.3;
+      color:var(--white);margin-bottom:36px;
+    }
+    .addr-map{
+      display:inline-flex;align-items:center;gap:12px;
+      color:var(--yellow);text-decoration:none;
+      font-size:0.68rem;letter-spacing:3px;text-transform:uppercase;font-weight:600;
+      border:1px solid rgba(245,197,24,0.3);padding:14px 28px;
+      transition:all .3s;
+    }
+    .addr-map:hover{background:rgba(245,197,24,0.08);border-color:var(--yellow);}
+
+    /* ─── CONTATO ─── */
+    #contato{
+      padding:80px 64px;
+      background:var(--yellow);
+      text-align:center;
+    }
+    .contato-title{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:clamp(1.5rem,3vw,2.5rem);
+      letter-spacing:4px;color:var(--navy);margin-bottom:32px;
+    }
+    .contato-links{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;}
+    .contato-link{
+      display:flex;align-items:center;gap:10px;
+      color:var(--navy);text-decoration:none;
+      font-size:0.82rem;font-weight:600;letter-spacing:1.5px;
+      padding:12px 24px;background:rgba(13,27,46,0.08);
+      transition:all .3s;
+    }
+    .contato-link:hover{background:var(--navy);color:var(--yellow);}
+    .contato-link svg{flex-shrink:0;}
+
+    /* ─── FOOTER ─── */
+    footer{
+      padding:32px 64px;
+      background:var(--navy);
+      display:flex;justify-content:space-between;align-items:center;
+      flex-wrap:wrap;gap:16px;
+      border-top:1px solid var(--border);
+    }
+    .footer-brand{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:1.1rem;color:var(--yellow);letter-spacing:4px;
+    }
+    .footer-sub{font-size:0.6rem;color:var(--text-dim);letter-spacing:2px;margin-top:2px;}
+    .footer-copy{font-size:0.65rem;color:var(--text-dim);letter-spacing:1px;}
+
+    /* ─── REVEAL ─── */
+    .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width:900px){
+      nav{padding:14px 20px;}
+      .nav-links{display:none;}
+      #servicos,#cortes,#profissionais,#contato{padding:80px 20px;}
+      .servicos-grid,.cortes-grid,.prof-grid{grid-template-columns:1fr;}
+      .cortes-large{aspect-ratio:3/4;}
+      #horarios{grid-template-columns:1fr;padding:80px 20px;gap:48px;}
+      footer{padding:24px;flex-direction:column;text-align:center;}
+      .stats{grid-template-columns:1fr;}
+      .stat{border-right:none;border-bottom:1px solid var(--border);}
+      .stat:last-child{border-bottom:none;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="images/logo-rbx.png" alt="RBX Barbearia"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+    <span style="display:none;font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:#F5C518;letter-spacing:4px;">RBX BARBEARIA</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#cortes">Cortes</a></li>
+    <li><a href="#profissionais">Profissionais</a></li>
+    <li><a href="#horarios">Horários</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="https://wa.me/55" class="nav-cta">Agendar</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Desde 2013 — Referência em Fortaleza
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    </div>
+
+    <img src="images/logo-rbx.png" alt="RBX" class="hero-logo"
+      onerror="this.style.display='none'"/>
+
+    <h1 class="hero-title">RBX <span>BARBEARIA</span></h1>
+    <p class="hero-sub">Estilo que fala por você</p>
+    <p class="hero-desc">
+      Mais de uma década transformando looks com precisão, estilo e um atendimento que vai além da cadeira.
+      Venha viver a experiência RBX.
+    </p>
+    <div class="hero-btns">
+      <a href="https://wa.me/55" class="btn-primary"><span>Agendar Horário</span></a>
+      <a href="#cortes" class="btn-secondary">Ver Cortes</a>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">+12</div>
+    <div class="stat-label">Anos de Experiência</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">+5K</div>
+    <div class="stat-label">Clientes Atendidos</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Satisfação Garantida</div>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="section-header reveal">
+    <p class="sec-eyebrow">O que fazemos</p>
+    <h2 class="sec-title">Nossos <span>Serviços</span></h2>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="servicos-grid">
+    <div class="servico-card reveal">
+      <div class="servico-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 3l18 18M8.5 8.5c-.83.83-1.5 2-1.5 3.5 0 2.76 2.24 5 5 5 1.5 0 2.67-.67 3.5-1.5"/>
+          <path d="M14.5 5.5C13.67 4.67 12.5 4 11 4 8.24 4 6 6.24 6 9c0 1.5.67 2.67 1.5 3.5"/>
+        </svg>
+      </div>
+      <div class="servico-name">Corte Masculino</div>
+      <div class="servico-desc">Do clássico ao moderno. Tesoura, máquina ou navalhado — sempre com acabamento impecável.</div>
+      <div class="servico-price">✦ A partir de R$ 35</div>
+    </div>
+    <div class="servico-card reveal" style="transition-delay:.08s">
+      <div class="servico-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+          <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>
+        </svg>
+      </div>
+      <div class="servico-name">Barba</div>
+      <div class="servico-desc">Modelagem, hidratação e acabamento com navalha quente para uma barba que impressiona.</div>
+      <div class="servico-price">✦ A partir de R$ 25</div>
+    </div>
+    <div class="servico-card reveal" style="transition-delay:.16s">
+      <div class="servico-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 3a9 9 0 110 18A9 9 0 0112 3z"/>
+          <path d="M12 7v10M7 12h10"/>
+        </svg>
+      </div>
+      <div class="servico-name">Corte + Barba</div>
+      <div class="servico-desc">O combo completo. Sai renovado da cabeça ao queixo com o melhor custo-benefício.</div>
+      <div class="servico-price">✦ A partir de R$ 55</div>
+    </div>
+    <div class="servico-card reveal" style="transition-delay:.24s">
+      <div class="servico-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+        </svg>
+      </div>
+      <div class="servico-name">Hidratação</div>
+      <div class="servico-desc">Tratamentos profissionais para cabelo e barba. Nutrição, brilho e saúde em cada fio.</div>
+      <div class="servico-price">✦ A partir de R$ 30</div>
+    </div>
+    <div class="servico-card reveal" style="transition-delay:.32s">
+      <div class="servico-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M8 12h8M12 8l4 4-4 4"/>
+        </svg>
+      </div>
+      <div class="servico-name">Progressiva</div>
+      <div class="servico-desc">Alinhamento e relaxamento capilar com produtos de alta qualidade e resultado duradouro.</div>
+      <div class="servico-price">✦ A partir de R$ 80</div>
+    </div>
+    <div class="servico-card reveal" style="transition-delay:.40s">
+      <div class="servico-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/>
+        </svg>
+      </div>
+      <div class="servico-name">Sobrancelha</div>
+      <div class="servico-desc">Design e acabamento de sobrancelha masculina. Detalhe que faz toda a diferença no visual.</div>
+      <div class="servico-price">✦ A partir de R$ 15</div>
+    </div>
+  </div>
+</section>
+
+<!-- CORTES -->
+<section id="cortes">
+  <div class="section-header reveal">
+    <p class="sec-eyebrow">Galeria</p>
+    <h2 class="sec-title">Nossos <span>Cortes</span></h2>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="cortes-grid reveal">
+    <!-- Foto grande 1 -->
+    <div class="corte-card cortes-large">
+      <img src="images/corte1.jpg" alt="Corte 1"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="corte-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Foto do Corte</span>
+      </div>
+      <div class="corte-overlay"><span>Corte Degradê</span></div>
+    </div>
+    <!-- Foto 2 -->
+    <div class="corte-card">
+      <img src="images/corte2.jpg" alt="Corte 2"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="corte-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Foto do Corte</span>
+      </div>
+      <div class="corte-overlay"><span>Corte + Barba</span></div>
+    </div>
+    <!-- Foto 3 -->
+    <div class="corte-card">
+      <img src="images/corte3.jpg" alt="Corte 3"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="corte-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Foto do Corte</span>
+      </div>
+      <div class="corte-overlay"><span>Barba Navalhada</span></div>
+    </div>
+    <!-- Foto 4 -->
+    <div class="corte-card">
+      <img src="images/corte4.jpg" alt="Corte 4"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="corte-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Foto do Corte</span>
+      </div>
+      <div class="corte-overlay"><span>Corte Social</span></div>
+    </div>
+    <!-- Foto grande 2 -->
+    <div class="corte-card cortes-large">
+      <img src="images/corte5.jpg" alt="Corte 5"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="corte-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Foto do Corte</span>
+      </div>
+      <div class="corte-overlay"><span>Estilo Moderno</span></div>
+    </div>
+    <!-- Foto 6 -->
+    <div class="corte-card">
+      <img src="images/corte6.jpg" alt="Corte 6"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="corte-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Foto do Corte</span>
+      </div>
+      <div class="corte-overlay"><span>Degradê Clássico</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFISSIONAIS -->
+<section id="profissionais">
+  <div class="section-header reveal">
+    <p class="sec-eyebrow">Nossa Equipe</p>
+    <h2 class="sec-title">Os <span>Profissionais</span></h2>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="prof-grid">
+    <div class="prof-card reveal">
+      <div class="prof-top"></div>
+      <div class="prof-photo">
+        <img src="images/barbeiro1.jpg" alt="Barbeiro 1"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="prof-photo-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Foto</span>
+        </div>
+      </div>
+      <div class="prof-info">
+        <div class="prof-name">Barbeiro 1</div>
+        <div class="prof-role">Master Barber</div>
+        <div class="prof-specialty">Descrição</div>
+      </div>
+    </div>
+    <div class="prof-card reveal" style="transition-delay:.12s">
+      <div class="prof-top"></div>
+      <div class="prof-photo">
+        <img src="images/barbeiro2.jpg" alt="Barbeiro 2"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="prof-photo-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Foto</span>
+        </div>
+      </div>
+      <div class="prof-info">
+        <div class="prof-name">Barbeiro 2</div>
+        <div class="prof-role">Barba & Estilo</div>
+        <div class="prof-specialty">Descrição</div>
+      </div>
+    </div>
+    <div class="prof-card reveal" style="transition-delay:.24s">
+      <div class="prof-top"></div>
+      <div class="prof-photo">
+        <img src="images/barbeiro3.jpg" alt="Barbeiro 3"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="prof-photo-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Foto</span>
+        </div>
+      </div>
+      <div class="prof-info">
+        <div class="prof-name">Barbeiro 3</div>
+        <div class="prof-role">Style Artist</div>
+        <div class="prof-specialty">Descrição</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HORÁRIOS -->
+<section id="horarios">
+  <div class="horarios-left reveal">
+    <p class="sec-eyebrow" style="justify-content:flex-start;">
+      <span style="width:40px;height:1px;background:var(--yellow);display:inline-block;"></span>
+      Funcionamento
+    </p>
+    <h2 class="sec-title" style="text-align:left;margin-top:12px;">Nossos <span>Horários</span></h2>
+    <div class="sec-line" style="margin:20px 0 0;"></div>
+    <div class="horario-list">
+      <div class="horario-row">
+        <span class="horario-dia">Segunda-feira</span>
+        <span class="horario-hora">08:00 – 19:00</span>
+      </div>
+      <div class="horario-row">
+        <span class="horario-dia">Terça-feira</span>
+        <span class="horario-hora">08:00 – 19:00</span>
+      </div>
+      <div class="horario-row">
+        <span class="horario-dia">Quarta-feira</span>
+        <span class="horario-hora">08:00 – 19:00</span>
+      </div>
+      <div class="horario-row">
+        <span class="horario-dia">Quinta-feira</span>
+        <span class="horario-hora">08:00 – 19:00</span>
+      </div>
+      <div class="horario-row">
+        <span class="horario-dia">Sexta-feira</span>
+        <span class="horario-hora">08:00 – 19:00</span>
+      </div>
+      <div class="horario-row">
+        <span class="horario-dia">Sábado</span>
+        <span class="horario-hora">08:00 – 16:00</span>
+      </div>
+      <div class="horario-row">
+        <span class="horario-dia">Domingo</span>
+        <span class="horario-hora horario-fechado">Fechado</span>
+      </div>
+    </div>
+  </div>
+  <div class="horarios-right reveal" style="transition-delay:.15s">
+    <p class="addr-label">Endereço</p>
+    <p class="addr-text">Rua Bill Cartaxo,<br>416<br>Fortaleza — CE</p>
+    <a href="https://maps.google.com/?q=Rua+Bill+Cartaxo+416+Fortaleza+CE" target="_blank" class="addr-map">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+      </svg>
+      Ver no Mapa
+    </a>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <h2 class="contato-title reveal">Fale com a gente</h2>
+  <div class="contato-links reveal" style="transition-delay:.1s">
+    <a href="https://wa.me/55" class="contato-link" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+      </svg>
+      WhatsApp
+    </a>
+    <a href="https://instagram.com/rbxbarbearia" class="contato-link" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+      </svg>
+      @rbxbarbearia
+    </a>
+    <a href="https://maps.google.com/?q=Rua+Bill+Cartaxo+416+Fortaleza+CE" class="contato-link" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+      </svg>
+      R. Bill Cartaxo, 416
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">RBX BARBEARIA</div>
+    <div class="footer-sub">Desde 2013 — Fortaleza, CE</div>
+  </div>
+  <div class="footer-copy">© 2025 RBX Barbearia · Todos os direitos reservados</div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          obs.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 130) cur = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--yellow)' : '';
+    });
+  });
+</script>
+</body>
+</html>
