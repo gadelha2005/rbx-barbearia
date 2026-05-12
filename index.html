@@ -195,43 +195,46 @@
       text-transform:uppercase;color:var(--yellow);font-weight:600;
     }
 
-    /* ─── CORTES ─── */
+    /* ─── CORTES CAROUSEL ─── */
     #cortes{padding:120px 64px;background:var(--navy-mid);}
-    .cortes-grid{
-      display:grid;grid-template-columns:repeat(4,1fr);gap:3px;
-      max-width:1200px;margin:0 auto;
-    }
-    .corte-card{
-      aspect-ratio:3/4;
+    .carousel-wrapper{max-width:680px;margin:0 auto;}
+    .carousel-container{position:relative;display:flex;align-items:center;gap:20px;}
+    .carousel-track-outer{overflow:hidden;flex:1;border:1px solid rgba(245,197,24,0.08);}
+    .carousel-track{display:flex;transition:transform .5s cubic-bezier(.25,.46,.45,.94);}
+    .carousel-slide{
+      min-width:100%;aspect-ratio:3/4;flex-shrink:0;
       background:linear-gradient(135deg,var(--navy-soft),var(--navy-mid));
       position:relative;overflow:hidden;cursor:pointer;
     }
-    .corte-card img{
-      width:100%;height:100%;object-fit:cover;
-      transition:transform .5s;
-    }
-    .corte-card:hover img{transform:scale(1.08);}
+    .carousel-slide img{width:100%;height:100%;object-fit:cover;transition:transform .5s;display:block;}
+    .carousel-slide:hover img{transform:scale(1.04);}
     .corte-placeholder{
-      width:100%;height:100%;
-      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+      position:absolute;inset:0;
+      display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;
       color:rgba(245,197,24,0.25);
     }
     .corte-placeholder svg{width:36px;height:36px;}
     .corte-placeholder span{font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;}
-    .corte-overlay{
-      position:absolute;inset:0;
-      background:linear-gradient(to top, rgba(13,27,46,0.85) 0%, transparent 50%);
-      opacity:0;transition:opacity .35s;
-      display:flex;align-items:flex-end;padding:20px;
-    }
-    .corte-card:hover .corte-overlay{opacity:1;}
-    .corte-overlay span{
+    .corte-label{
+      position:absolute;bottom:0;left:0;right:0;padding:20px 24px;
+      background:linear-gradient(to top,rgba(13,27,46,0.88) 0%,transparent 100%);
       font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;
       color:var(--yellow);font-weight:600;
     }
-    .cortes-large{
-      grid-column:span 2;aspect-ratio:unset;aspect-ratio:2/1.4;
+    .carousel-btn{
+      flex-shrink:0;width:48px;height:48px;
+      border:1px solid rgba(245,197,24,0.3);background:transparent;
+      color:var(--yellow);cursor:pointer;
+      display:flex;align-items:center;justify-content:center;transition:all .25s;
     }
+    .carousel-btn:hover{background:rgba(245,197,24,0.1);border-color:var(--yellow);}
+    .carousel-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+    .carousel-dots{display:flex;justify-content:center;gap:8px;margin-top:20px;}
+    .carousel-dot{
+      width:8px;height:8px;border-radius:50%;
+      background:rgba(245,197,24,0.25);border:none;cursor:pointer;padding:0;transition:all .3s;
+    }
+    .carousel-dot.active{background:var(--yellow);width:24px;border-radius:4px;}
 
     /* ─── PROFISSIONAIS ─── */
     #profissionais{padding:120px 64px;background:var(--navy);}
@@ -363,8 +366,8 @@
       nav{padding:14px 20px;}
       .nav-links{display:none;}
       #servicos,#cortes,#profissionais,#contato{padding:80px 20px;}
-      .servicos-grid,.cortes-grid,.prof-grid{grid-template-columns:1fr;}
-      .cortes-large{aspect-ratio:3/4;}
+      .servicos-grid,.prof-grid{grid-template-columns:1fr;}
+      .carousel-btn{width:36px;height:36px;}
       #horarios{grid-template-columns:1fr;padding:80px 20px;gap:48px;}
       footer{padding:24px;flex-direction:column;text-align:center;}
       .stats{grid-template-columns:1fr;}
@@ -377,11 +380,11 @@
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo">
+  <a href="#" class="nav-logo" style="text-decoration:none;">
     <img src="images/logo-rbx.png" alt="RBX Barbearia"
       onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
     <span style="display:none;font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:#F5C518;letter-spacing:4px;">RBX BARBEARIA</span>
-  </div>
+  </a>
   <ul class="nav-links">
     <li><a href="#servicos">Serviços</a></li>
     <li><a href="#cortes">Cortes</a></li>
@@ -518,66 +521,80 @@
     <div class="sec-line"></div>
   </div>
 
-  <div class="cortes-grid reveal">
-    <!-- Foto grande 1 -->
-    <div class="corte-card cortes-large">
-      <img src="images/corte1.jpg" alt="Corte 1"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
-      <div class="corte-placeholder">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-        <span>Foto do Corte</span>
+  <div class="carousel-wrapper reveal">
+    <div class="carousel-container">
+      <button class="carousel-btn carousel-prev" aria-label="Anterior">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="carousel-track-outer">
+        <div class="carousel-track" id="cortesTrack">
+          <div class="carousel-slide">
+            <img src="images/corte1.jpg" alt="Corte Degradê"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div class="corte-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Foto do Corte</span>
+            </div>
+            <div class="corte-label">Corte Degradê</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/corte2.jpg" alt="Corte + Barba"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div class="corte-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Foto do Corte</span>
+            </div>
+            <div class="corte-label">Corte + Barba</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/corte3.jpg" alt="Barba Navalhada"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div class="corte-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Foto do Corte</span>
+            </div>
+            <div class="corte-label">Barba Navalhada</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/corte4.jpg" alt="Corte Social"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div class="corte-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Foto do Corte</span>
+            </div>
+            <div class="corte-label">Corte Social</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/corte5.jpg" alt="Estilo Moderno"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div class="corte-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Foto do Corte</span>
+            </div>
+            <div class="corte-label">Estilo Moderno</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/corte6.jpg" alt="Degradê Clássico"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div class="corte-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Foto do Corte</span>
+            </div>
+            <div class="corte-label">Degradê Clássico</div>
+          </div>
+        </div>
       </div>
-      <div class="corte-overlay"><span>Corte Degradê</span></div>
+      <button class="carousel-btn carousel-next" aria-label="Próximo">
+        <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
     </div>
-    <!-- Foto 2 -->
-    <div class="corte-card">
-      <img src="images/corte2.jpg" alt="Corte 2"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
-      <div class="corte-placeholder">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-        <span>Foto do Corte</span>
-      </div>
-      <div class="corte-overlay"><span>Corte + Barba</span></div>
-    </div>
-    <!-- Foto 3 -->
-    <div class="corte-card">
-      <img src="images/corte3.jpg" alt="Corte 3"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
-      <div class="corte-placeholder">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-        <span>Foto do Corte</span>
-      </div>
-      <div class="corte-overlay"><span>Barba Navalhada</span></div>
-    </div>
-    <!-- Foto 4 -->
-    <div class="corte-card">
-      <img src="images/corte4.jpg" alt="Corte 4"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
-      <div class="corte-placeholder">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-        <span>Foto do Corte</span>
-      </div>
-      <div class="corte-overlay"><span>Corte Social</span></div>
-    </div>
-    <!-- Foto grande 2 -->
-    <div class="corte-card cortes-large">
-      <img src="images/corte5.jpg" alt="Corte 5"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
-      <div class="corte-placeholder">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-        <span>Foto do Corte</span>
-      </div>
-      <div class="corte-overlay"><span>Estilo Moderno</span></div>
-    </div>
-    <!-- Foto 6 -->
-    <div class="corte-card">
-      <img src="images/corte6.jpg" alt="Corte 6"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
-      <div class="corte-placeholder">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-        <span>Foto do Corte</span>
-      </div>
-      <div class="corte-overlay"><span>Degradê Clássico</span></div>
+    <div class="carousel-dots" id="cortesDots">
+      <button class="carousel-dot active" aria-label="Slide 1"></button>
+      <button class="carousel-dot" aria-label="Slide 2"></button>
+      <button class="carousel-dot" aria-label="Slide 3"></button>
+      <button class="carousel-dot" aria-label="Slide 4"></button>
+      <button class="carousel-dot" aria-label="Slide 5"></button>
+      <button class="carousel-dot" aria-label="Slide 6"></button>
     </div>
   </div>
 </section>
@@ -741,6 +758,42 @@
     { threshold: 0.1 }
   );
   document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Carousel
+  (function() {
+    const track = document.getElementById('cortesTrack');
+    const dotsEl = document.getElementById('cortesDots');
+    const slides = track.querySelectorAll('.carousel-slide');
+    const dots = dotsEl.querySelectorAll('.carousel-dot');
+    let current = 0;
+    let timer;
+
+    function goTo(n) {
+      current = (n + slides.length) % slides.length;
+      track.style.transform = 'translateX(-' + (current * 100) + '%)';
+      dots.forEach(function(d, i) { d.classList.toggle('active', i === current); });
+    }
+
+    function startTimer() { timer = setInterval(function() { goTo(current + 1); }, 4000); }
+    function resetTimer() { clearInterval(timer); startTimer(); }
+
+    document.querySelector('.carousel-prev').addEventListener('click', function() { goTo(current - 1); resetTimer(); });
+    document.querySelector('.carousel-next').addEventListener('click', function() { goTo(current + 1); resetTimer(); });
+    dots.forEach(function(dot, i) { dot.addEventListener('click', function() { goTo(i); resetTimer(); }); });
+
+    var wrapper = track.closest('.carousel-wrapper');
+    wrapper.addEventListener('mouseenter', function() { clearInterval(timer); });
+    wrapper.addEventListener('mouseleave', startTimer);
+
+    var touchStartX = 0;
+    track.addEventListener('touchstart', function(e) { touchStartX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', function(e) {
+      var diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) { goTo(current + (diff > 0 ? 1 : -1)); resetTimer(); }
+    }, { passive: true });
+
+    startTimer();
+  })();
 
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-links a');
